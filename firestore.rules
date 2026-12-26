@@ -1,0 +1,408 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidStr(val, maxLen) {
+      return val is string && val.size() <= maxLen;
+    }
+
+    function isOptStr(data, key, maxLen) {
+      return !(key in data) || data[key] == null || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isValidTs(val) {
+      return val is timestamp && val <= request.time;
+    }
+
+    function isValidStrList(data, key, maxItems) {
+      return !(key in data) || (
+        data[key] is list &&
+        data[key].size() <= maxItems &&
+        (data[key].size() == 0 || data[key][0] is string)
+      );
+    }
+
+    function isValidUserProfile(d) {
+      return isValidStr(d.displayName, 120) &&
+             isOptStr(d, 'email', 160) &&
+             isValidStr(d.role, 60) &&
+             isOptStr(d, 'department', 100) &&
+             isOptStr(d, 'jobTitle', 100) &&
+             isOptStr(d, 'phone', 40) &&
+             isValidStr(d.themeId, 40) &&
+             d.darkMode is bool &&
+             isValidTs(d.createdAt) &&
+             isValidTs(d.updatedAt);
+    }
+
+    function isValidInstituteSettings(d) {
+      return isValidStr(d.instituteName, 160) &&
+             isValidStr(d.tagline, 200) &&
+             isOptStr(d, 'description', 2000) &&
+             isOptStr(d, 'address', 300) &&
+             isOptStr(d, 'city', 100) &&
+             isOptStr(d, 'country', 100) &&
+             isOptStr(d, 'website', 240) &&
+             isOptStr(d, 'officialEmail', 160) &&
+             isOptStr(d, 'whatsappCountryCode', 10) &&
+             isOptStr(d, 'whatsappNumber', 30) &&
+             isOptStr(d, 'phoneNumber', 40) &&
+             isOptStr(d, 'secondaryPhone', 40) &&
+             isOptStr(d, 'emergencyContact', 60) &&
+             isOptStr(d, 'contactPerson', 120) &&
+             isOptStr(d, 'businessHours', 200) &&
+             d.aiEnabled is bool &&
+             d.retentionDays is int && d.retentionDays >= 1 && d.retentionDays <= 3650 &&
+             isValidTs(d.updatedAt);
+    }
+
+    function isValidDepartment(d) {
+      return isValidStr(d.name, 120) && d.name.size() >= 1 &&
+             isOptStr(d, 'headName', 120) &&
+             isOptStr(d, 'description', 600) &&
+             isOptStr(d, 'extension', 30) &&
+             d.active is bool &&
+             d.demo is bool &&
+             isValidTs(d.createdAt);
+    }
+
+    function isValidPatient(d) {
+      return isValidStr(d.patientCode, 40) &&
+             isValidStr(d.fullName, 120) && d.fullName.size() >= 1 &&
+             isOptStr(d, 'dateOfBirth', 30) &&
+             isOptStr(d, 'gender', 40) &&
+             isOptStr(d, 'phone', 40) &&
+             isOptStr(d, 'email', 160) &&
+             isOptStr(d, 'address', 300) &&
+             isOptStr(d, 'emergencyContact', 160) &&
+             isOptStr(d, 'assignedDoctor', 120) &&
+             isOptStr(d, 'medicalNotes', 3000) &&
+             d.demo is bool &&
+             isValidTs(d.createdAt) &&
+             isValidTs(d.updatedAt);
+    }
+
+    function isValidDoctor(d) {
+      return isValidStr(d.doctorCode, 40) &&
+             isValidStr(d.fullName, 120) && d.fullName.size() >= 1 &&
+             isValidStr(d.department, 120) &&
+             isOptStr(d, 'specialization', 160) &&
+             isOptStr(d, 'contact', 160) &&
+             isOptStr(d, 'availability', 200) &&
+             d.status in ['ACTIVE', 'ON_LEAVE', 'INACTIVE'] &&
+             d.demo is bool &&
+             isValidTs(d.createdAt);
+    }
+
+    function isValidStaff(d) {
+      return isValidStr(d.staffCode, 40) &&
+             isValidStr(d.fullName, 120) && d.fullName.size() >= 1 &&
+             isOptStr(d, 'email', 160) &&
+             isOptStr(d, 'phone', 40) &&
+             isOptStr(d, 'department', 120) &&
+             isOptStr(d, 'jobTitle', 120) &&
+             isValidStr(d.role, 80) &&
+             isOptStr(d, 'joiningDate', 30) &&
+             d.status in ['ACTIVE', 'INACTIVE'] &&
+             (!('trainingPercent' in d) || (d.trainingPercent is int && d.trainingPercent >= 0 && d.trainingPercent <= 100)) &&
+             d.demo is bool &&
+             isValidTs(d.createdAt);
+    }
+
+    function isValidAppointment(d) {
+      return isValidStr(d.department, 120) &&
+             isOptStr(d, 'doctorId', 128) &&
+             isValidStr(d.doctorName, 120) &&
+             isOptStr(d, 'patientId', 128) &&
+             isValidStr(d.patientName, 120) &&
+             isValidStr(d.date, 20) &&
+             isValidStr(d.timeSlot, 20) &&
+             d.status in ['Pending', 'Confirmed', 'Completed', 'Cancelled'] &&
+             isOptStr(d, 'notes', 1000) &&
+             d.demo is bool &&
+             isValidTs(d.createdAt) &&
+             isValidTs(d.updatedAt);
+    }
+
+    function isValidEmailScan(d) {
+      return isValidStr(d.senderEmail, 240) &&
+             isOptStr(d, 'replyTo', 240) &&
+             isValidStr(d.subject, 300) &&
+             isOptStr(d, 'bodyExcerpt', 2000) &&
+             d.threatScore is int && d.threatScore >= 0 && d.threatScore <= 100 &&
+             d.classification in ['SAFE', 'SUSPICIOUS', 'PHISHING'] &&
+             isValidStrList(d, 'reasons', 30) &&
+             isValidStrList(d, 'indicators', 30) &&
+             isValidStrList(d, 'recommendations', 20) &&
+             isOptStr(d, 'explanation', 3000) &&
+             isOptStr(d, 'aiAssessment', 4000) &&
+             d.falsePositive is bool &&
+             isOptStr(d, 'spfStatus', 40) &&
+             isOptStr(d, 'dkimStatus', 40) &&
+             isOptStr(d, 'dmarcStatus', 40) &&
+             isOptStr(d, 'malwareStatus', 40) &&
+             d.demo is bool &&
+             isValidTs(d.createdAt);
+    }
+
+    function isValidIncident(d) {
+      return isValidStr(d.title, 200) && d.title.size() >= 1 &&
+             isOptStr(d, 'category', 80) &&
+             d.severity in ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'] &&
+             d.status in ['OPEN', 'INVESTIGATING', 'RESOLVED'] &&
+             isOptStr(d, 'summary', 2000) &&
+             d.demo is bool &&
+             isValidTs(d.createdAt) &&
+             isValidTs(d.updatedAt);
+    }
+
+    function isValidKnowledgeDoc(d) {
+      return isValidStr(d.title, 200) && d.title.size() >= 1 &&
+             isValidStr(d.category, 80) &&
+             isValidStr(d.content, 10000) &&
+             d.approved is bool &&
+             d.demo is bool &&
+             isValidTs(d.createdAt);
+    }
+
+    function isValidQuizAttempt(d) {
+      return isValidStr(d.category, 100) &&
+             d.score is int && d.score >= 0 && d.score <= 200 &&
+             d.total is int && d.total >= 1 && d.total <= 200 &&
+             d.percentage is int && d.percentage >= 0 && d.percentage <= 100 &&
+             (!('durationSec' in d) || (d.durationSec is int && d.durationSec >= 0 && d.durationSec <= 7200)) &&
+             d.passed is bool &&
+             d.demo is bool &&
+             isValidTs(d.createdAt);
+    }
+
+    function isValidCustomQuestion(d) {
+      return isValidStr(d.category, 100) &&
+             isValidStr(d.question, 600) && d.question.size() >= 3 &&
+             d.options is list && d.options.size() >= 2 && d.options.size() <= 6 &&
+             d.correctIndex is int && d.correctIndex >= 0 && d.correctIndex < d.options.size() &&
+             isOptStr(d, 'explanationEn', 1000) &&
+             isOptStr(d, 'explanationUr', 1000) &&
+             isValidStr(d.difficulty, 30) &&
+             isValidTs(d.createdAt);
+    }
+
+    function isValidAiConversation(d) {
+      return isValidStr(d.title, 200) &&
+             isValidStr(d.mode, 60) &&
+             isValidStr(d.modelUsed, 80) &&
+             isValidTs(d.createdAt) &&
+             isValidTs(d.updatedAt);
+    }
+
+    function isValidAiMessage(d) {
+      return d.role in ['user', 'model'] &&
+             isValidStr(d.text, 20000) &&
+             isOptStr(d, 'modelUsed', 80) &&
+             isValidTs(d.createdAt);
+    }
+
+    function isValidNotification(d) {
+      return isValidStr(d.title, 200) &&
+             isValidStr(d.body, 1000) &&
+             isValidStr(d.type, 60) &&
+             d.read is bool &&
+             isValidTs(d.createdAt);
+    }
+
+    function isValidAuditLog(d) {
+      return isValidStr(d.action, 200) &&
+             isValidStr(d.target, 200) &&
+             isValidStr(d.category, 60) &&
+             isValidTs(d.createdAt);
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow create: if isOwner(userId) && isValidId(userId) && isValidUserProfile(incoming()) &&
+                       incoming().keys().hasAll(['displayName', 'role', 'themeId', 'darkMode', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['displayName', 'email', 'role', 'department', 'jobTitle', 'phone', 'themeId', 'darkMode', 'createdAt', 'updatedAt']);
+      allow update: if isOwner(userId) && isValidId(userId) && isValidUserProfile(incoming()) &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'role', 'department', 'jobTitle', 'phone', 'themeId', 'darkMode', 'updatedAt']);
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /instituteSettings/{docId} {
+        allow get, list: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidId(docId) && isValidInstituteSettings(incoming()) &&
+                                 incoming().keys().hasAll(['instituteName', 'tagline', 'aiEnabled', 'retentionDays', 'updatedAt']) &&
+                                 incoming().keys().hasOnly(['instituteName', 'tagline', 'description', 'address', 'city', 'country', 'website', 'officialEmail', 'whatsappCountryCode', 'whatsappNumber', 'phoneNumber', 'secondaryPhone', 'emergencyContact', 'contactPerson', 'businessHours', 'aiEnabled', 'retentionDays', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(docId);
+      }
+
+      match /departments/{docId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(docId) && isValidDepartment(incoming()) &&
+                         incoming().keys().hasAll(['name', 'active', 'demo', 'createdAt']) &&
+                         incoming().keys().hasOnly(['name', 'headName', 'description', 'extension', 'active', 'demo', 'createdAt']);
+        allow update: if isOwner(userId) && isValidId(docId) && isValidDepartment(incoming()) &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['name', 'headName', 'description', 'extension', 'active']);
+        allow delete: if isOwner(userId) && isValidId(docId);
+      }
+
+      match /patients/{docId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(docId) && isValidPatient(incoming()) &&
+                         incoming().keys().hasAll(['patientCode', 'fullName', 'demo', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['patientCode', 'fullName', 'dateOfBirth', 'gender', 'phone', 'email', 'address', 'emergencyContact', 'assignedDoctor', 'medicalNotes', 'demo', 'createdAt', 'updatedAt']);
+        allow update: if isOwner(userId) && isValidId(docId) && isValidPatient(incoming()) &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'dateOfBirth', 'gender', 'phone', 'email', 'address', 'emergencyContact', 'assignedDoctor', 'medicalNotes', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(docId);
+      }
+
+      match /doctors/{docId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(docId) && isValidDoctor(incoming()) &&
+                         incoming().keys().hasAll(['doctorCode', 'fullName', 'department', 'status', 'demo', 'createdAt']) &&
+                         incoming().keys().hasOnly(['doctorCode', 'fullName', 'department', 'specialization', 'contact', 'availability', 'status', 'demo', 'createdAt']);
+        allow update: if isOwner(userId) && isValidId(docId) && isValidDoctor(incoming()) &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'department', 'specialization', 'contact', 'availability', 'status']);
+        allow delete: if isOwner(userId) && isValidId(docId);
+      }
+
+      match /staff/{docId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(docId) && isValidStaff(incoming()) &&
+                         incoming().keys().hasAll(['staffCode', 'fullName', 'role', 'status', 'demo', 'createdAt']) &&
+                         incoming().keys().hasOnly(['staffCode', 'fullName', 'email', 'phone', 'department', 'jobTitle', 'role', 'joiningDate', 'status', 'trainingPercent', 'demo', 'createdAt']);
+        allow update: if isOwner(userId) && isValidId(docId) && isValidStaff(incoming()) &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'email', 'phone', 'department', 'jobTitle', 'role', 'joiningDate', 'status', 'trainingPercent']);
+        allow delete: if isOwner(userId) && isValidId(docId);
+      }
+
+      match /appointments/{docId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(docId) && isValidAppointment(incoming()) &&
+                         incoming().keys().hasAll(['department', 'doctorName', 'patientName', 'date', 'timeSlot', 'status', 'demo', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['department', 'doctorId', 'doctorName', 'patientId', 'patientName', 'date', 'timeSlot', 'status', 'notes', 'demo', 'createdAt', 'updatedAt']);
+        allow update: if isOwner(userId) && isValidId(docId) && isValidAppointment(incoming()) &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['department', 'doctorId', 'doctorName', 'patientId', 'patientName', 'date', 'timeSlot', 'status', 'notes', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(docId);
+      }
+
+      match /emailScans/{docId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(docId) && isValidEmailScan(incoming()) &&
+                         incoming().keys().hasAll(['senderEmail', 'subject', 'threatScore', 'classification', 'falsePositive', 'demo', 'createdAt']) &&
+                         incoming().keys().hasOnly(['senderEmail', 'replyTo', 'subject', 'bodyExcerpt', 'threatScore', 'classification', 'reasons', 'indicators', 'recommendations', 'explanation', 'aiAssessment', 'falsePositive', 'spfStatus', 'dkimStatus', 'dmarcStatus', 'malwareStatus', 'demo', 'createdAt']);
+        allow update: if isOwner(userId) && isValidId(docId) && isValidEmailScan(incoming()) &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['falsePositive', 'aiAssessment']);
+        allow delete: if isOwner(userId) && isValidId(docId);
+      }
+
+      match /securityIncidents/{docId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(docId) && isValidIncident(incoming()) &&
+                         incoming().keys().hasAll(['title', 'severity', 'status', 'demo', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['title', 'category', 'severity', 'status', 'summary', 'demo', 'createdAt', 'updatedAt']);
+        allow update: if isOwner(userId) && isValidId(docId) && isValidIncident(incoming()) &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['title', 'category', 'severity', 'status', 'summary', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(docId);
+      }
+
+      match /knowledgeDocs/{docId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(docId) && isValidKnowledgeDoc(incoming()) &&
+                         incoming().keys().hasAll(['title', 'category', 'content', 'approved', 'demo', 'createdAt']) &&
+                         incoming().keys().hasOnly(['title', 'category', 'content', 'approved', 'demo', 'createdAt']);
+        allow update: if isOwner(userId) && isValidId(docId) && isValidKnowledgeDoc(incoming()) &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['title', 'category', 'content', 'approved']);
+        allow delete: if isOwner(userId) && isValidId(docId);
+      }
+
+      match /quizAttempts/{docId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(docId) && isValidQuizAttempt(incoming()) &&
+                         incoming().keys().hasAll(['category', 'score', 'total', 'percentage', 'passed', 'demo', 'createdAt']) &&
+                         incoming().keys().hasOnly(['category', 'score', 'total', 'percentage', 'durationSec', 'passed', 'demo', 'createdAt']);
+        allow delete: if isOwner(userId) && isValidId(docId);
+      }
+
+      match /customQuestions/{docId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(docId) && isValidCustomQuestion(incoming()) &&
+                         incoming().keys().hasAll(['category', 'question', 'options', 'correctIndex', 'difficulty', 'createdAt']) &&
+                         incoming().keys().hasOnly(['category', 'question', 'options', 'correctIndex', 'explanationEn', 'explanationUr', 'difficulty', 'createdAt']);
+        allow update: if isOwner(userId) && isValidId(docId) && isValidCustomQuestion(incoming()) &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['category', 'question', 'options', 'correctIndex', 'explanationEn', 'explanationUr', 'difficulty']);
+        allow delete: if isOwner(userId) && isValidId(docId);
+      }
+
+      match /aiConversations/{convId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(convId) && isValidAiConversation(incoming()) &&
+                         incoming().keys().hasAll(['title', 'mode', 'modelUsed', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['title', 'mode', 'modelUsed', 'createdAt', 'updatedAt']);
+        allow update: if isOwner(userId) && isValidId(convId) && isValidAiConversation(incoming()) &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['title', 'mode', 'modelUsed', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(convId);
+
+        match /messages/{msgId} {
+          allow get, list: if isOwner(userId);
+          allow create: if isOwner(userId) && isValidId(convId) && isValidId(msgId) && isValidAiMessage(incoming()) &&
+                           incoming().keys().hasAll(['role', 'text', 'createdAt']) &&
+                           incoming().keys().hasOnly(['role', 'text', 'modelUsed', 'createdAt']);
+          allow delete: if isOwner(userId) && isValidId(convId) && isValidId(msgId);
+        }
+      }
+
+      match /notifications/{docId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(docId) && isValidNotification(incoming()) &&
+                         incoming().keys().hasAll(['title', 'body', 'type', 'read', 'createdAt']) &&
+                         incoming().keys().hasOnly(['title', 'body', 'type', 'read', 'createdAt']);
+        allow update: if isOwner(userId) && isValidId(docId) && isValidNotification(incoming()) &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['read']);
+        allow delete: if isOwner(userId) && isValidId(docId);
+      }
+
+      match /auditLogs/{docId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(docId) && isValidAuditLog(incoming()) &&
+                         incoming().keys().hasAll(['action', 'target', 'category', 'createdAt']) &&
+                         incoming().keys().hasOnly(['action', 'target', 'category', 'createdAt']);
+        allow delete: if isOwner(userId) && isValidId(docId);
+      }
+    }
+  }
+}

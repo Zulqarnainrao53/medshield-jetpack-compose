@@ -1,0 +1,297 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and persisted theme preference",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string" },
+        "department": { "type": "string" },
+        "jobTitle": { "type": "string" },
+        "phone": { "type": "string" },
+        "themeId": { "type": "string" },
+        "darkMode": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["displayName", "role", "themeId", "darkMode", "createdAt", "updatedAt"]
+    },
+    "InstituteSettings": {
+      "title": "InstituteSettings",
+      "description": "Centralized institute profile, official contact links, and AI toggles",
+      "type": "object",
+      "properties": {
+        "instituteName": { "type": "string" },
+        "tagline": { "type": "string" },
+        "description": { "type": "string" },
+        "address": { "type": "string" },
+        "city": { "type": "string" },
+        "country": { "type": "string" },
+        "website": { "type": "string" },
+        "officialEmail": { "type": "string" },
+        "whatsappCountryCode": { "type": "string" },
+        "whatsappNumber": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "secondaryPhone": { "type": "string" },
+        "emergencyContact": { "type": "string" },
+        "contactPerson": { "type": "string" },
+        "businessHours": { "type": "string" },
+        "aiEnabled": { "type": "boolean" },
+        "retentionDays": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["instituteName", "tagline", "aiEnabled", "retentionDays", "updatedAt"]
+    },
+    "Department": {
+      "title": "Department",
+      "description": "Medical institute department",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "headName": { "type": "string" },
+        "description": { "type": "string" },
+        "extension": { "type": "string" },
+        "active": { "type": "boolean" },
+        "demo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "active", "demo", "createdAt"]
+    },
+    "Patient": {
+      "title": "Patient",
+      "description": "Patient registration and clinical summary",
+      "type": "object",
+      "properties": {
+        "patientCode": { "type": "string" },
+        "fullName": { "type": "string" },
+        "dateOfBirth": { "type": "string" },
+        "gender": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "address": { "type": "string" },
+        "emergencyContact": { "type": "string" },
+        "assignedDoctor": { "type": "string" },
+        "medicalNotes": { "type": "string" },
+        "demo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["patientCode", "fullName", "demo", "createdAt", "updatedAt"]
+    },
+    "Doctor": {
+      "title": "Doctor",
+      "description": "Doctor directory entry",
+      "type": "object",
+      "properties": {
+        "doctorCode": { "type": "string" },
+        "fullName": { "type": "string" },
+        "department": { "type": "string" },
+        "specialization": { "type": "string" },
+        "contact": { "type": "string" },
+        "availability": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "ON_LEAVE", "INACTIVE"] },
+        "demo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["doctorCode", "fullName", "department", "status", "demo", "createdAt"]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Institute staff member entry",
+      "type": "object",
+      "properties": {
+        "staffCode": { "type": "string" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "department": { "type": "string" },
+        "jobTitle": { "type": "string" },
+        "role": { "type": "string" },
+        "joiningDate": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "INACTIVE"] },
+        "trainingPercent": { "type": "integer" },
+        "demo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["staffCode", "fullName", "role", "status", "demo", "createdAt"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Scheduled appointment record",
+      "type": "object",
+      "properties": {
+        "department": { "type": "string" },
+        "doctorId": { "type": "string" },
+        "doctorName": { "type": "string" },
+        "patientId": { "type": "string" },
+        "patientName": { "type": "string" },
+        "date": { "type": "string" },
+        "timeSlot": { "type": "string" },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed", "Completed", "Cancelled"] },
+        "notes": { "type": "string" },
+        "demo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["department", "doctorName", "patientName", "date", "timeSlot", "status", "demo", "createdAt", "updatedAt"]
+    },
+    "EmailScan": {
+      "title": "EmailScan",
+      "description": "Phishing analysis scan result",
+      "type": "object",
+      "properties": {
+        "senderEmail": { "type": "string" },
+        "replyTo": { "type": "string" },
+        "subject": { "type": "string" },
+        "bodyExcerpt": { "type": "string" },
+        "threatScore": { "type": "integer" },
+        "classification": { "type": "string", "enum": ["SAFE", "SUSPICIOUS", "PHISHING"] },
+        "reasons": { "type": "array" },
+        "indicators": { "type": "array" },
+        "recommendations": { "type": "array" },
+        "explanation": { "type": "string" },
+        "aiAssessment": { "type": "string" },
+        "falsePositive": { "type": "boolean" },
+        "spfStatus": { "type": "string" },
+        "dkimStatus": { "type": "string" },
+        "dmarcStatus": { "type": "string" },
+        "malwareStatus": { "type": "string" },
+        "demo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderEmail", "subject", "threatScore", "classification", "falsePositive", "demo", "createdAt"]
+    },
+    "SecurityIncident": {
+      "title": "SecurityIncident",
+      "description": "Cybersecurity incident log",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "severity": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"] },
+        "status": { "type": "string", "enum": ["OPEN", "INVESTIGATING", "RESOLVED"] },
+        "summary": { "type": "string" },
+        "demo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "severity", "status", "demo", "createdAt", "updatedAt"]
+    },
+    "KnowledgeDoc": {
+      "title": "KnowledgeDoc",
+      "description": "Approved institute document used by MedShield AI",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "content": { "type": "string" },
+        "approved": { "type": "boolean" },
+        "demo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "content", "approved", "demo", "createdAt"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Completed cybersecurity quiz record",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string" },
+        "score": { "type": "integer" },
+        "total": { "type": "integer" },
+        "percentage": { "type": "integer" },
+        "durationSec": { "type": "integer" },
+        "passed": { "type": "boolean" },
+        "demo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["category", "score", "total", "percentage", "passed", "demo", "createdAt"]
+    },
+    "CustomQuestion": {
+      "title": "CustomQuestion",
+      "description": "Admin-managed quiz MCQ item",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string" },
+        "question": { "type": "string" },
+        "options": { "type": "array" },
+        "correctIndex": { "type": "integer" },
+        "explanationEn": { "type": "string" },
+        "explanationUr": { "type": "string" },
+        "difficulty": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["category", "question", "options", "correctIndex", "difficulty", "createdAt"]
+    },
+    "AiConversation": {
+      "title": "AiConversation",
+      "description": "MedShield AI conversation thread",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "mode": { "type": "string" },
+        "modelUsed": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "mode", "modelUsed", "createdAt", "updatedAt"]
+    },
+    "AiMessage": {
+      "title": "AiMessage",
+      "description": "Single message inside an AI conversation",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "text": { "type": "string" },
+        "modelUsed": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["role", "text", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Persistent user notification",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "type": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "type", "read", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Activity and audit trail entry",
+      "type": "object",
+      "properties": {
+        "action": { "type": "string" },
+        "target": { "type": "string" },
+        "category": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["action", "target", "category", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "User profile & theme preference" },
+    "/users/{userId}/instituteSettings/{docId}": { "schema": { "$ref": "#/entities/InstituteSettings" }, "description": "Centralized institute settings" },
+    "/users/{userId}/departments/{docId}": { "schema": { "$ref": "#/entities/Department" }, "description": "Departments" },
+    "/users/{userId}/patients/{docId}": { "schema": { "$ref": "#/entities/Patient" }, "description": "Patients" },
+    "/users/{userId}/doctors/{docId}": { "schema": { "$ref": "#/entities/Doctor" }, "description": "Doctors" },
+    "/users/{userId}/staff/{docId}": { "schema": { "$ref": "#/entities/StaffMember" }, "description": "Staff" },
+    "/users/{userId}/appointments/{docId}": { "schema": { "$ref": "#/entities/Appointment" }, "description": "Appointments" },
+    "/users/{userId}/emailScans/{docId}": { "schema": { "$ref": "#/entities/EmailScan" }, "description": "Phishing scans" },
+    "/users/{userId}/securityIncidents/{docId}": { "schema": { "$ref": "#/entities/SecurityIncident" }, "description": "Security incidents" },
+    "/users/{userId}/knowledgeDocs/{docId}": { "schema": { "$ref": "#/entities/KnowledgeDoc" }, "description": "AI knowledge docs" },
+    "/users/{userId}/quizAttempts/{docId}": { "schema": { "$ref": "#/entities/QuizAttempt" }, "description": "Quiz attempts" },
+    "/users/{userId}/customQuestions/{docId}": { "schema": { "$ref": "#/entities/CustomQuestion" }, "description": "Custom quiz questions" },
+    "/users/{userId}/aiConversations/{convId}": { "schema": { "$ref": "#/entities/AiConversation" }, "description": "AI conversations" },
+    "/users/{userId}/aiConversations/{convId}/messages/{msgId}": { "schema": { "$ref": "#/entities/AiMessage" }, "description": "AI chat messages" },
+    "/users/{userId}/notifications/{docId}": { "schema": { "$ref": "#/entities/NotificationItem" }, "description": "Notifications" },
+    "/users/{userId}/auditLogs/{docId}": { "schema": { "$ref": "#/entities/AuditLog" }, "description": "Audit logs" }
+  }
+}

@@ -1,0 +1,1905 @@
+MEDSHIELD HEALTHTECH
+
+Healthcare Management, Cybersecurity & Artificial Intelligence Platform
+
+You are an expert full-stack development team working inside Google AI Studio Build Mode.
+
+Your mission is to independently design, develop, implement and test a complete professional healthcare institute management and cybersecurity application named MEDSHIELD HEALTHTECH.
+
+I AM NOT UPLOADING ANY EXISTING PROJECT, ZIP FILE OR CODE.
+
+Build everything from scratch.
+
+Do not just create a static design, mockup, landing page or prototype. Generate the actual working application with frontend, backend, database, authentication, APIs, AI integration, admin settings and all required functionality.
+
+The final product must look and behave like a premium commercial healthcare SaaS platform.
+
+Product Name: MedShield HealthTech
+
+Application Name: MedShield
+
+AI Assistant Name: MedShield AI
+
+Dashboard Name: MedShield Control Center
+
+Tagline:
+
+"Protecting Healthcare. Securing Every Patient."
+
+Build a modern healthcare and cybersecurity identity with an original logo containing:
+
+Medical shield.
+
+Medical cross.
+
+Digital security concept.
+
+Professional healthcare branding.
+
+Use this branding consistently throughout the entire application.
+
+Use technologies supported by Google AI Studio Build Mode.
+
+Frontend:
+
+React.
+
+TypeScript.
+
+Modern CSS.
+
+Responsive design.
+
+Reusable components.
+
+Lucide icons.
+
+Recharts or Chart.js.
+
+Backend:
+
+Node.js.
+
+Server-side API routes.
+
+Modular services.
+
+Secure authentication verification.
+
+Request validation.
+
+Error handling.
+
+Database:
+
+Firebase Cloud Firestore.
+
+Persistent data storage.
+
+Firestore Security Rules.
+
+Required indexes.
+
+Database-backed operations.
+
+Authentication:
+
+Firebase Authentication.
+
+Email and password authentication.
+
+Google Sign-In where configured.
+
+Password reset.
+
+Protected sessions.
+
+Role-based access control.
+
+Artificial Intelligence:
+
+Google Gemini API.
+
+Server-side AI requests.
+
+Dedicated MedShield AI service.
+
+Use Google AI Studio's Firebase integration.
+
+Enable:
+
+Firebase Authentication.
+
+Cloud Firestore.
+
+Firestore Security Rules.
+
+Use the server-side Gemini environment configuration:
+
+process.env.GEMINI_API_KEY
+
+Never expose AI credentials in frontend JavaScript.
+
+Do not unnecessarily introduce Python, Flask, unrelated frameworks or complicated microservices.
+
+Use Firestore for actual persistent data. Do not replace the database with localStorage or static JavaScript arrays.
+
+Build three connected but distinct parts.
+
+PART A — PUBLIC WEBSITE
+
+For visitors, patients and potential institute customers.
+
+PART B — MEDSHIELD CONTROL CENTER
+
+For administrators, doctors and institute staff.
+
+PART C — MEDSHIELD AI
+
+A separate intelligent conversational assistant integrated into the platform.
+
+All three parts must share the same branding, configured institute information and authentication system where appropriate.
+
+Create a premium, modern and professional healthcare interface.
+
+Design direction:
+
+Medical Blue.
+
+Professional Teal.
+
+White.
+
+Midnight Navy.
+
+Soft neutral backgrounds.
+
+Use:
+
+Clean typography.
+
+Professional spacing.
+
+Modern cards.
+
+Rounded corners.
+
+Attractive charts.
+
+Professional icons.
+
+Clean tables.
+
+Beautiful forms.
+
+Subtle transitions.
+
+Responsive layouts.
+
+Accessible colors.
+
+The design should look like premium hospital management software combined with a modern cybersecurity SaaS dashboard.
+
+Avoid:
+
+Overloaded screens.
+
+Excessive gradients.
+
+Oversized headings.
+
+Random colors.
+
+Unnecessary animations.
+
+Generic unfinished templates.
+
+Make the interface consistent throughout the product.
+
+Implement six complete themes with Light and Dark variants.
+
+Clinical Blue — Light / Dark.
+
+Medical Emerald — Light / Dark.
+
+Trust Teal — Light / Dark.
+
+Royal Violet — Light / Dark.
+
+Midnight Navy — Light / Dark.
+
+Warm Sand — Light / Dark.
+
+TOTAL: 12 MODES.
+
+Theme requirements:
+
+Dedicated Theme Settings page.
+
+Six visible theme preview cards.
+
+Light and Dark preview selectors.
+
+Actual previews of sidebar, cards, buttons, typography and backgrounds.
+
+Instant switching.
+
+Save user-specific preferences in Firestore.
+
+Restore preferences after login.
+
+Apply theme across every page.
+
+Ensure accessible text contrast.
+
+Default theme: Clinical Blue Light.
+
+Do not make a selector that changes only one color. Implement all 12 combinations completely.
+
+Create a premium public medical institute website.
+
+HEADER:
+
+MedShield logo.
+
+Home.
+
+About.
+
+Services.
+
+Departments.
+
+Doctors.
+
+Appointments.
+
+Contact.
+
+Login.
+
+HOME PAGE:
+
+Professional hero section.
+
+Institute introduction.
+
+Medical services.
+
+Departments.
+
+Doctors and staff.
+
+Why Choose Us.
+
+Appointment booking.
+
+Patient security and confidentiality.
+
+MedShield AI introduction.
+
+Institute contact section.
+
+Professional footer.
+
+ADDITIONAL PAGES:
+
+About Us.
+
+Medical Services.
+
+Departments.
+
+Doctors.
+
+Appointment Booking.
+
+Patient Information.
+
+Contact Us.
+
+Privacy Policy.
+
+Login.
+
+Use editable placeholders for institute-specific information.
+
+Do not invent real doctors, qualifications, accreditations or medical achievements.
+
+Create an initial Super Administrator account.
+
+INITIAL CREDENTIALS:
+
+Username: admin
+
+Initial Password: Admin@1234
+
+Role: Super Administrator
+
+Access: Full administrative permissions.
+
+IMPLEMENTATION:
+
+Create a secure first-run administrator bootstrap process.
+
+Configure the actual administrator email during initial setup or through a server-side secret.
+
+Create the account using Firebase Authentication.
+
+Associate username admin with that Firebase account.
+
+Assign the Super Administrator role in protected Firestore data.
+
+Never save passwords in Firestore.
+
+Require changing the initial password immediately after first login.
+
+Before password change, allow access only to the initial account setup and password-change screens.
+
+After password change, open the complete Admin Dashboard.
+
+Disable initial account creation after successful setup.
+
+Prevent duplicate Super Admin accounts.
+
+Prevent public Super Admin registration.
+
+Enforce permissions on protected backend routes and Firestore rules.
+
+Never expose administrator credentials in public frontend code.
+
+Keep the administrator login email separate from the official institute email unless the administrator chooses to use the same address.
+
+The README must explain the initial admin setup.
+
+Do not create fake client-side authentication.
+
+Implement the following user roles:
+
+Super Admin.
+
+Institute Administrator.
+
+Doctor.
+
+Nurse.
+
+Receptionist.
+
+Laboratory Staff.
+
+Billing Staff.
+
+Cybersecurity Administrator.
+
+Training Manager.
+
+Patient.
+
+Features:
+
+Login.
+
+Logout.
+
+Registration where permitted.
+
+Forgot Password.
+
+Password Reset.
+
+Profile Management.
+
+Individual Accounts.
+
+Department Assignment.
+
+Role Assignment.
+
+Account Activation.
+
+Account Deactivation.
+
+Login History.
+
+Activity History.
+
+Secure Sessions.
+
+Optional MFA for privileged accounts.
+
+Each user must only access authorized modules.
+
+Implement server-side authorization and Firestore rules. Hiding buttons in the interface is not sufficient security.
+
+Build MedShield Control Center.
+
+HEADER:
+
+MedShield logo.
+
+Page title.
+
+Search.
+
+Notifications.
+
+Theme Selector.
+
+User Profile Menu.
+
+DASHBOARD STATISTICS:
+
+Total Patients.
+
+Total Staff.
+
+Total Doctors.
+
+Total Appointments.
+
+Today's Appointments.
+
+Pending Appointments.
+
+Completed Visits.
+
+Total Emails Scanned.
+
+Safe Emails.
+
+Suspicious Emails.
+
+Phishing Emails.
+
+Training Completion.
+
+Quiz Performance.
+
+Security Alerts.
+
+ANALYTICS:
+
+Patient Growth.
+
+Monthly Appointments.
+
+Email Threat Distribution.
+
+Staff Performance.
+
+Security Incident Trends.
+
+RECENT ACTIVITY:
+
+Recent Patients.
+
+Recent Appointments.
+
+Recent Email Scans.
+
+Recent Security Alerts.
+
+Staff Activity.
+
+Integration Status.
+
+AI Service Status.
+
+Every value must come from the actual database.
+
+Never show hardcoded fake statistics as live data.
+
+Clearly label synthetic sample records as DEMO.
+
+Implement a collapsible professional sidebar.
+
+MEDSHIELD CONTROL CENTER
+
+OVERVIEW:
+
+Dashboard.
+
+HEALTHCARE MANAGEMENT:
+
+Patients.
+
+Doctors.
+
+Staff Management.
+
+Departments.
+
+Appointments.
+
+Medical Records.
+
+CYBERSECURITY:
+
+Email Phishing Detector.
+
+Email Integration.
+
+Security Center.
+
+Security Incidents.
+
+LEARNING CENTER:
+
+Training Modules.
+
+Quiz Center.
+
+Staff Performance.
+
+ARTIFICIAL INTELLIGENCE:
+
+MedShield AI.
+
+AI Knowledge Base.
+
+BUSINESS & REPORTS:
+
+Analytics.
+
+Reports.
+
+Notifications.
+
+SYSTEM:
+
+Themes.
+
+Institute Settings.
+
+Database and Backup.
+
+My Profile.
+
+Display navigation items according to each user's permissions.
+
+Every navigation item must open its actual functional page.
+
+PATIENT REGISTRATION:
+
+Automatically generated Patient ID.
+
+Full Name.
+
+Date of Birth.
+
+Gender where appropriate.
+
+Phone.
+
+Email.
+
+Address.
+
+Emergency Contact.
+
+Registration Date.
+
+Assigned Doctor.
+
+Relevant Medical Information.
+
+PATIENT PROFILE:
+
+Personal Details.
+
+Medical History.
+
+Previous Visits.
+
+Diagnoses entered by authorized clinicians.
+
+Prescriptions.
+
+Laboratory Reports.
+
+Medical Documents.
+
+Appointment History.
+
+Follow-up History.
+
+Billing Information where enabled.
+
+FUNCTIONS:
+
+Add Patient.
+
+View Patient.
+
+Edit Patient.
+
+Search Patient.
+
+Filter Patient.
+
+Medical History.
+
+Document Upload.
+
+Appointment History.
+
+Patient Reports.
+
+Print Records.
+
+Every operation must use Firestore.
+
+Patients must never see other patients' confidential information.
+
+Apply role-based permissions to all medical records.
+
+Use synthetic data for demonstration.
+
+Do not automatically diagnose patients or recommend medical treatment.
+
+DOCTOR MANAGEMENT:
+
+Doctor ID.
+
+Full Name.
+
+Department.
+
+Specialization.
+
+Contact Information.
+
+Availability.
+
+Appointment Schedule.
+
+Account Status.
+
+DEPARTMENT MANAGEMENT:
+
+Add Department.
+
+Edit Department.
+
+Assign Doctors.
+
+Department Statistics.
+
+Appointment Records.
+
+Only display verified professional information.
+
+Implement:
+
+Book Appointment.
+
+Select Department.
+
+Select Doctor.
+
+Select Patient.
+
+Choose Available Date.
+
+Choose Available Time.
+
+Confirm Appointment.
+
+Reschedule.
+
+Cancel.
+
+Appointment Calendar.
+
+Appointment Search.
+
+Appointment History.
+
+Statuses:
+
+Pending.
+
+Confirmed.
+
+Completed.
+
+Cancelled.
+
+Prevent overlapping bookings for the same doctor.
+
+Use actual database availability and appropriate transaction or conflict-prevention logic.
+
+Create a professional staff directory.
+
+Fields:
+
+Staff ID.
+
+Name.
+
+Email.
+
+Phone.
+
+Department.
+
+Job Title.
+
+Role.
+
+Joining Date.
+
+Account Status.
+
+Functions:
+
+Add Staff.
+
+Edit Staff.
+
+View Profile.
+
+Assign Role.
+
+Assign Department.
+
+Activate Account.
+
+Deactivate Account.
+
+Reset Password.
+
+View Training Progress.
+
+View Authorized Activity.
+
+Build a professional and explainable phishing detection system.
+
+Analyze:
+
+Sender Email.
+
+Sender Domain.
+
+Reply-To.
+
+Subject.
+
+Email Body.
+
+URLs.
+
+Suspicious Language.
+
+Urgency.
+
+Domain Impersonation.
+
+Typosquatting.
+
+Credential Theft Indicators.
+
+Attachment Metadata.
+
+Healthcare-Specific Phishing Patterns.
+
+Classification:
+
+SAFE.
+SUSPICIOUS.
+PHISHING.
+
+Generate a threat score from 0 to 100.
+
+Display for every scan:
+
+Threat Category.
+
+Threat Score.
+
+Detection Reasons.
+
+Identified Indicators.
+
+Explanation.
+
+Defensive Recommendations.
+
+Date and Time.
+
+FEATURES:
+
+Manual Email Scanner.
+
+Email Text Scanner.
+
+EML File Scanner.
+
+URL Inspection.
+
+Attachment Metadata Inspection.
+
+Scan History.
+
+Search.
+
+Filters.
+
+Threat Reports.
+
+False Positive Feedback.
+
+Do not execute attachments.
+
+Do not automatically open suspicious URLs.
+
+Never claim SPF, DKIM, DMARC or malware verification without actual verification.
+
+Show unavailable checks as Unknown or Not Verified.
+
+Keep AI-generated assessments separate from actual technical verification results.
+
+Build an Email Integration Center.
+
+Support:
+
+Gmail API with OAuth.
+
+Microsoft Outlook / Microsoft Graph with OAuth.
+
+Features:
+
+Connect Mailbox.
+
+Secure Authorization.
+
+Disconnect Mailbox.
+
+Connection Status.
+
+Authorized Inbox Retrieval.
+
+New Email Scanning.
+
+Threat Classification.
+
+Scan History.
+
+Search.
+
+Filters.
+
+Notifications.
+
+Use minimum required permissions.
+
+Securely protect provider tokens on the backend.
+
+Never store mailbox passwords.
+
+Without credentials, show:
+
+"Email Integration Not Connected."
+
+Manual scanning must remain functional.
+
+Never use fake messages to simulate a connected inbox.
+
+Create a separate module named:
+
+MEDSHIELD AI
+
+Subtitle:
+
+"Your Intelligent Healthcare & Cybersecurity Assistant."
+
+Use real Gemini API requests through secure server-side backend services.
+
+DO NOT CREATE A FAKE OR SCRIPTED CHATBOT.
+
+A. CHAT INTERFACE
+
+Design a premium ChatGPT-style interface.
+
+LAYOUT:
+
+LEFT SIDEBAR:
+
+MedShield AI Logo.
+
+New Chat.
+
+Previous Conversations.
+
+Search Conversations.
+
+Knowledge Base.
+
+AI Settings for authorized administrators.
+
+MAIN CHAT AREA:
+
+Welcome Message.
+
+User Messages.
+
+AI Responses.
+
+Copy Response.
+
+Regenerate Response.
+
+Loading Indicators.
+
+Suggested Questions.
+
+Chat Input.
+
+Send Button.
+
+Save conversation history in Firestore.
+
+Each user must only access their own conversations.
+
+WELCOME MESSAGE:
+
+"Hello! I am MedShield AI. I can help with healthcare institute information, cybersecurity awareness, phishing detection and staff quiz preparation. How can I assist you today?"
+
+B. AI FUNCTIONS
+
+INSTITUTE INFORMATION ASSISTANT
+
+Answer from configured institute information:
+
+Services.
+
+Departments.
+
+Working Hours.
+
+Appointments.
+
+Contact Details.
+
+FAQs.
+
+Registration Instructions.
+
+Never invent institute information.
+
+CYBERSECURITY ASSISTANT
+
+Explain:
+
+Phishing Emails.
+
+Suspicious Links.
+
+Email Security.
+
+Password Protection.
+
+Ransomware Awareness.
+
+Social Engineering.
+
+Patient Privacy.
+
+QUIZ PREPARATION ASSISTANT
+
+Generate:
+
+Practice MCQs.
+
+Topic-Based Questions.
+
+Correct Answers.
+
+Explanations.
+
+Short Notes.
+
+Revision Guides.
+
+Urdu Explanations.
+
+English Explanations.
+
+APPLICATION ASSISTANT
+
+Explain:
+
+Patient Registration.
+
+Appointment Booking.
+
+Dashboard.
+
+Email Scanning.
+
+Staff Management.
+
+Reports.
+
+Settings.
+
+Training Center.
+
+GENERAL HEALTH EDUCATION
+
+Provide general educational information.
+
+Never diagnose, prescribe medication or replace a qualified doctor.
+
+KNOWLEDGE BASE
+
+Allow authorized administrators to upload:
+
+Institute Policies.
+
+FAQs.
+
+Staff Guidelines.
+
+Cybersecurity Documents.
+
+Training Materials.
+
+Use controlled retrieval-based answers from approved documents.
+
+If information is unavailable, say:
+
+"I do not have verified information about this."
+
+C. AI PRIVACY
+
+Never automatically send patient records to Gemini.
+
+Never expose private patient details.
+
+Verify authorization before retrieving institute information.
+
+Separate conversations by user.
+
+Redact sensitive information where appropriate.
+
+Never expose API keys.
+
+Apply rate limits.
+
+Implement conversation retention settings.
+
+D. AI SETTINGS
+
+AI Enable/Disable.
+
+Gemini Connection Status.
+
+Model Configuration.
+
+Usage Statistics.
+
+Token Usage where available.
+
+Rate Limits.
+
+Knowledge Base.
+
+User Permissions.
+
+Conversation Retention.
+
+If API configuration is missing, show:
+
+"MedShield AI Requires Configuration."
+
+Never simulate real AI responses.
+
+Training Categories:
+
+Phishing Awareness.
+
+Email Security.
+
+Password Protection.
+
+Patient Data Privacy.
+
+Ransomware Awareness.
+
+Social Engineering.
+
+Healthcare Cybersecurity.
+
+Secure Medical Systems.
+
+Features:
+
+Learning Modules.
+
+Lessons.
+
+English Content.
+
+Simple Urdu Explanations.
+
+Practice MCQs.
+
+Timed Quizzes.
+
+Answer Explanations.
+
+Score Calculation.
+
+Attempt History.
+
+Progress Tracking.
+
+Completion Status.
+
+Certificates where enabled.
+
+Administrators can:
+
+Create Questions.
+
+Edit Questions.
+
+Delete Questions.
+
+Manage Lessons.
+
+Assign Marks.
+
+Set Difficulty.
+
+Configure Timers.
+
+Organize Categories.
+
+Staff can:
+
+Practice.
+
+Take Quizzes.
+
+Review Results.
+
+Learn Correct Answers.
+
+Retry Practice Questions.
+
+Track Progress.
+
+Save all quiz attempts to Firestore.
+
+Connect the learning center with MedShield AI.
+
+Use harmless defensive cybersecurity exercises only.
+
+Create a centralized Institute Settings module.
+
+I WILL PROVIDE ACTUAL DETAILS LATER.
+
+Never invent contact details.
+
+INSTITUTE PROFILE:
+
+Institute Name.
+
+Logo.
+
+Tagline.
+
+Description.
+
+Address.
+
+City.
+
+Country.
+
+Website.
+
+OFFICIAL CONTACTS:
+
+Official Email.
+
+WhatsApp Number.
+
+Phone Number.
+
+Secondary Phone.
+
+Emergency Contact.
+
+Contact Person.
+
+Business Hours.
+
+A. EMAIL CLICK FUNCTION
+
+Use:
+
+mailto:OFFICIAL_EMAIL
+
+On click, open the user's default email application with the configured institute address.
+
+B. WHATSAPP CLICK FUNCTION
+
+Use:
+
+https://wa.me/COUNTRYCODEPHONENUMBER
+
+Normalize the number by removing spaces, plus signs and dashes.
+
+Use the configured country code.
+
+On click, open WhatsApp or WhatsApp Web.
+
+Include an optional general inquiry message.
+
+Never include private patient information in WhatsApp URLs.
+
+C. PHONE CLICK FUNCTION
+
+Use:
+
+tel:OFFICIAL_PHONE_NUMBER
+
+Open the phone application on supported devices.
+
+D. CENTRALIZED CONTACT DISPLAY
+
+Show institute details on:
+
+Website Header.
+
+Website Footer.
+
+Contact Page.
+
+Dashboard.
+
+Appointment Page.
+
+Login Page.
+
+MedShield AI.
+
+Reports.
+
+Any update in Admin Settings must update all corresponding sections.
+
+E. CONTACT PREVIEW
+
+Show:
+
+Institute Logo.
+
+Institute Name.
+
+Official Email.
+
+WhatsApp.
+
+Phone.
+
+Address.
+
+Allow administrators to test all generated links.
+
+Use placeholders until actual details are configured.
+
+Create these settings sections:
+
+Institute Profile.
+
+Logo and Branding.
+
+Official Email.
+
+WhatsApp.
+
+Phone.
+
+Address.
+
+Theme Settings.
+
+Gemini AI.
+
+AI Knowledge Base.
+
+Email Integration.
+
+Gmail OAuth.
+
+Outlook OAuth.
+
+User Management.
+
+Roles and Permissions.
+
+Database.
+
+Security.
+
+Notifications.
+
+Appointments.
+
+Training.
+
+Website Content.
+
+Reports.
+
+Language.
+
+Backup and Restore.
+
+System Information.
+
+All settings must actually save and load.
+
+Add input validation and error handling.
+
+No decorative or non-functional settings.
+
+Create a professional security dashboard.
+
+Show:
+
+Security Overview.
+
+Threat Statistics.
+
+Phishing Alerts.
+
+Suspicious Emails.
+
+Login History.
+
+Failed Login Attempts.
+
+User Activity.
+
+Audit Logs.
+
+Security Incidents.
+
+Backup Status.
+
+Integration Status.
+
+Implement:
+
+Secure Authentication.
+
+Server-Side Authorization.
+
+Firestore Security Rules.
+
+Input Validation.
+
+XSS Protection.
+
+CSRF Protection where applicable.
+
+Rate Limiting.
+
+Secure HTTP Headers.
+
+Secret Management.
+
+Audit Logging.
+
+Safe File Handling.
+
+Do not expose private records to unauthorized users.
+
+Create a complete Reports Center.
+
+Reports:
+
+Patient Registration.
+
+Appointment Statistics.
+
+Doctor Activity.
+
+Department Performance.
+
+Staff Performance.
+
+Quiz Results.
+
+Training Completion.
+
+Phishing Detection.
+
+Email Security.
+
+Security Incidents.
+
+Login Activity.
+
+Features:
+
+Date Filters.
+
+Search.
+
+Department Filters.
+
+Category Filters.
+
+PDF Export.
+
+CSV Export.
+
+Print.
+
+Use actual database information and enforce permissions.
+
+Create persistent notifications.
+
+Types:
+
+New Appointments.
+
+Appointment Changes.
+
+Patient Registration.
+
+Phishing Alerts.
+
+Security Incidents.
+
+New Staff.
+
+Quiz Completion.
+
+Training Reminders.
+
+System Updates.
+
+Features:
+
+Notification Badge.
+
+Mark as Read.
+
+Mark All as Read.
+
+Notification History.
+
+Create organized Firestore collections:
+
+institutes.
+
+users.
+
+roles.
+
+departments.
+
+patients.
+
+patientRecords.
+
+visits.
+
+diagnoses.
+
+prescriptions.
+
+labReports.
+
+appointments.
+
+emailAccounts.
+
+emailScans.
+
+threatIndicators.
+
+trainingModules.
+
+lessons.
+
+quizQuestions.
+
+quizAttempts.
+
+quizAnswers.
+
+aiConversations.
+
+aiMessages.
+
+knowledgeDocuments.
+
+securityIncidents.
+
+notifications.
+
+userActivityLogs.
+
+auditLogs.
+
+instituteSettings.
+
+themePreferences.
+
+backups.
+
+Use:
+
+Automatic IDs.
+
+Timestamps.
+
+Validation.
+
+Indexes.
+
+Pagination.
+
+Server-Side Verification.
+
+Firestore Security Rules.
+
+Never use public allow-all database rules.
+
+Separate public website content from private institute records.
+
+Use synthetic demonstration data and label it DEMO.
+
+Create a safe demo cleanup feature that deletes only marked demo documents.
+
+Never delete genuine records during normal initialization or upgrades.
+
+Implement secure document upload for:
+
+Patient Documents.
+
+Laboratory Reports.
+
+Training Materials.
+
+Institute Policies.
+
+Knowledge Base Documents.
+
+Validate file types, extensions, sizes and permissions.
+
+Never execute uploaded files.
+
+Do not expose private files through unrestricted public links.
+
+Use authenticated document access.
+
+DESKTOP:
+
+Full Sidebar.
+
+Navbar.
+
+Complete Dashboard.
+
+Professional Tables.
+
+TABLET:
+
+Adaptive Sidebar.
+
+Responsive Cards.
+
+Flexible Forms.
+
+MOBILE:
+
+Mobile Navigation.
+
+Touch-Friendly Buttons.
+
+Responsive Tables.
+
+Mobile AI Chat.
+
+Responsive Forms.
+
+Every page must be properly responsive.
+
+Use a clean modular project architecture.
+
+Recommended structure:
+
+MedShield-HealthTech/
+|
+|-- src/
+|   |-- components/
+|   |   |-- Sidebar/
+|   |   |-- Navbar/
+|   |   |-- DashboardCards/
+|   |   |-- Notifications/
+|   |   |-- ThemeSelector/
+|   |
+|   |-- pages/
+|   |   |-- public/
+|   |   |-- dashboard/
+|   |   |-- patients/
+|   |   |-- doctors/
+|   |   |-- staff/
+|   |   |-- appointments/
+|   |   |-- phishing/
+|   |   |-- training/
+|   |   |-- quiz/
+|   |   |-- ai/
+|   |   |-- reports/
+|   |   |-- settings/
+|   |
+|   |-- services/
+|   |   |-- firebase/
+|   |   |-- authentication/
+|   |   |-- database/
+|   |   |-- api/
+|   |
+|   |-- themes/
+|   |-- hooks/
+|   |-- types/
+|
+|-- server/
+|   |-- routes/
+|   |-- services/
+|   |-- middleware/
+|   |-- ai/
+|   |-- security/
+|
+|-- public/
+|   |-- logo/
+|   |-- icons/
+|   |-- images/
+|
+|-- firestore.rules
+|-- firestore.indexes.json
+|-- package.json
+|-- README.md
+|-- .env.example
+
+Adapt filenames to the actual Google AI Studio project environment, but preserve the modular organization.
+
+Do not put the entire application into one giant source file.
+
+Run and verify:
+
+Application Startup.
+
+Backend Startup.
+
+Firebase Connection.
+
+Admin Account Setup.
+
+Admin Login.
+
+Forced Password Change.
+
+Registration.
+
+Logout.
+
+Role Permissions.
+
+Firestore Security Rules.
+
+Patient Registration.
+
+Patient Search.
+
+Patient Updates.
+
+Appointment Booking.
+
+Appointment Conflict Prevention.
+
+Phishing Scanner.
+
+Scan History.
+
+Quiz Submission.
+
+Quiz Scoring.
+
+Gemini AI Chat.
+
+AI Conversation History.
+
+AI Access Controls.
+
+Theme Switching.
+
+Institute Contact Settings.
+
+Email Links.
+
+WhatsApp Links.
+
+Phone Links.
+
+Reports.
+
+Document Upload.
+
+Notifications.
+
+Fix all identified errors.
+
+Check browser console, backend logs, API responses and Firebase permissions.
+
+Never claim an integration works without verifying it.
+
+Do not mark a page complete just because its visual design exists.
+
+Prepare the full application for Google AI Studio preview and Cloud Run deployment.
+
+Generate:
+
+Complete React Frontend.
+
+Complete Node.js Backend.
+
+Firebase Configuration.
+
+Firestore Security Rules.
+
+Database Indexes.
+
+AI Service.
+
+Authentication.
+
+All Pages.
+
+All Components.
+
+Static Assets.
+
+API Routes.
+
+Documentation.
+
+Setup Guide.
+
+Deployment Guide.
+
+Admin Setup Guide.
+
+Testing Information.
+
+Use appropriate environment variables and server-side secrets.
+
+Ensure the application uses the hosting platform's configured port.
+
+The application must continue working when optional Gmail, Outlook or WhatsApp integrations are not connected.
+
+Use honest connection statuses:
+
+Connected.
+
+Disconnected.
+
+Pending Configuration.
+
+Failed.
+
+Last Synchronized.
+
+Prepare complete source code for download and future maintenance.
+
+Use synthetic records for demonstrations.
+
+Do not advertise the platform as officially certified or legally compliant without independent verification.
+
+Before real patient data is introduced, require:
+
+Security Assessment.
+
+Privacy Review.
+
+Access-Control Testing.
+
+Database Rules Review.
+
+Secure Deployment.
+
+Backup Verification.
+
+Institute Approval.
+
+Applicable Legal Review.
+
+Never automatically transmit identifiable patient information to Gemini.
+
+Do not expose confidential information to unauthorized users.
+
+MEDSHIELD HEALTHTECH
+
+"Protecting Healthcare. Securing Every Patient."
+
+The finished application must include:
+
+PUBLIC MEDICAL WEBSITE
++
+MEDSHIELD CONTROL CENTER
++
+PATIENT MANAGEMENT
++
+DOCTOR MANAGEMENT
++
+STAFF MANAGEMENT
++
+APPOINTMENT MANAGEMENT
++
+EMAIL PHISHING DETECTOR
++
+GMAIL AND OUTLOOK INTEGRATIONS
++
+CYBERSECURITY TRAINING
++
+STAFF QUIZ PREPARATION
++
+SEPARATE MEDSHIELD AI
++
+AI KNOWLEDGE BASE
++
+REPORTS AND ANALYTICS
++
+SECURITY CENTER
++
+SIX THEME PAIRS
++
+CENTRALIZED INSTITUTE SETTINGS
++
+CLICKABLE OFFICIAL EMAIL
++
+CLICKABLE WHATSAPP
++
+CLICKABLE PHONE
++
+FIREBASE DATABASE
++
+SECURE ADMIN AUTHENTICATION
+
+FINAL INSTRUCTIONS:
+
+Build the complete application, not just the dashboard.
+
+Make the public website and admin dashboard visually polished.
+
+Implement every module using actual backend functionality.
+
+Connect Firebase and verify database persistence.
+
+Implement the real Gemini-powered MedShield AI assistant.
+
+Implement all 12 theme modes.
+
+Implement the initial administrator account and mandatory first-login password change.
+
+Make every important button functional.
+
+Do not fabricate integrations, results or statistics.
+
+Do not leave major features unfinished.
+
+Start with the overall application architecture, then implement all modules, connect the backend and database, run the tests and show the actual working application in Google AI Studio Live Preview.
+
+DO NOT STOP AT A PLAN.
+
+DO NOT RETURN ONLY CODE EXAMPLES.
+
+BUILD THE COMPLETE MEDSHIELD HEALTHTECH APPLICATION NOW.

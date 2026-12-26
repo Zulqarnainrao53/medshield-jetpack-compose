@@ -1,0 +1,6 @@
+{
+  "name": "MedShield",
+  "description": "MedShield HealthTech — Healthcare institute management, cybersecurity phishing detection, training & quizzes, 12 themes, and Gemini-powered MedShield AI assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
